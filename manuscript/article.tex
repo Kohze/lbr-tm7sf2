@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{graphicx,booktabs,amsmath,placeins,needspace,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[super,comma,sort&compress]{natbib}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\linespread{1.105}
+\renewcommand{\bibfont}{\linespread{1.075}\small\raggedright}
+\setlength{\bibsep}{5.3pt}
+\newcommand{\lb}{\emph{LBR}}
+\newcommand{\tm}{\emph{TM7SF2}}
+\newcommand{\rat}{\emph{LBR}/\emph{TM7SF2}}
+\newcommand{\leg}[2]{\par\begingroup\small\noindent\textbf{#1} #2\par\endgroup}
+\newcommand{\pic}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par\smallskip}
+\newcommand{\ssec}[1]{\Needspace{6\baselineskip}\subsection*{#1}}
+\title{\vspace{-1.6em}Medium restoration and simvastatin shift the\\\rat{} RNA ratio in opposite directions}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small \textsuperscript{1}Vaionex Corporation}\\
+{\small \textsuperscript{2}Cornell University}\\
+{\small Correspondence: robin@vaionex.com}}
+\date{14 December 2026}
+\begin{document}
+\special{pdf:docinfo << /Title (Medium restoration and simvastatin shift the LBR/TM7SF2 RNA ratio in opposite directions) /Author (Robin Gounder and Samuel Schmidt) /Keywords (sterol reductase, LBR, TM7SF2, E2F1, simvastatin, cell cycle) >>}
+\maketitle
+\vspace{-1.1em}
+\begin{abstract}
+The lamin B receptor (LBR) and the protein encoded by \tm{} both reduce sterol $\Delta^{14}$ bonds. Do cells favour the same transcript when they resume proliferation and when sterol synthesis is inhibited? In public expression data, the \rat{} RNA ratio rose 3.51-fold after medium restoration in human mammary cells and 3.96-fold after serum restoration in mouse fibroblasts. In a separate study, all four fibroblast series showed an increase at 12 hours (1.95--3.13-fold). \tm{} fell in all four, whereas \lb{} fell in one. Two growth factors given separately without serum increased cycling markers, but the ratio fell on the deposited array scale. This contrast was sensitive to low signal. In other experiments, simvastatin lowered the ratio in primary human hepatocytes, endothelial cells and 439 of 480 participant-derived lymphoblastoid lines. The median change across lines was $-0.74$ log$_2$ units (95\% bootstrap interval $-0.79$ to $-0.69$), driven chiefly by increased \tm{}. Atorvastatin responses varied by cell type. Among 1,817 related pairs, \rat{} had the largest minimum change across eight directionally aligned comparisons. Using the four external refeeding series alone, it ranked fifth among 1,312 measured pairs by the same criterion. These rankings were exploratory. None of five sorted endothelial populations showed the predicted late-G1 minimum. The ratio distinguishes the tested refeeding and simvastatin responses, but a rise in cycling markers alone does not predict its direction. The contributions of the two enzymes to sterol flux remain unresolved.
+\end{abstract}
+\noindent\textbf{Keywords}\quad lamin B receptor, \emph{TM7SF2}, sterol $\Delta^{14}$-reductase, E2F1, cell-cycle re-entry, simvastatin, cholesterol synthesis
+
+\section*{Introduction}
+A cell resuming proliferation needs membrane components. A cell responding to reduced sterol synthesis may also increase expression of cholesterol biosynthetic genes.\cite{srebp} The two responses may favour different enzymes at the same step. Sterol $\Delta^{14}$ reduction offers a way to ask which transcript gains relative abundance in these two settings.
+
+The lamin B receptor (LBR) and the protein encoded by \tm{}, also called DHCR14, both have sterol $\Delta^{14}$-reductase activity. LBR also anchors chromatin at the inner nuclear membrane, whereas DHCR14 resides primarily in the endoplasmic reticulum.\cite{review,chrom,lbr} The consequences of disrupting these genes vary with context. Mice lacking \emph{Tm7sf2} retain cholesterol synthesis but show impaired proliferation during liver regeneration. LBR function contributes to growth and maturation in myeloid progenitors.\cite{mouse,regen,myeloid}
+
+\clearpage
+Capell-Hattam and colleagues demonstrated that these enzymes differ in transcriptional and post-translational responses to sterols.\cite{twin} This establishes a reason for \tm{} to vary independently of \lb{}. It leaves open a complementary question. When a growth stimulus favours \lb{} relative to \tm{}, does the numerator rise, does the denominator fall, or do both change? A ratio alone cannot distinguish these possibilities.
+
+Lodewijk and colleagues separated cell-cycle re-entry driven by E2F1 from re-entry after serum or medium restoration.\cite{e2f} Serum supplies both mitogens and lipids. Iyer and colleagues observed early repression of cholesterol biosynthesis genes after serum addition to human fibroblasts.\cite{iyer} There is also evidence that E2F1 can regulate cholesterol-related genes in hepatocytes.\cite{e2fchip} We therefore compared the two growth stimuli and examined the individual RNA responses to sterol challenge in separate datasets.
+
+We selected this pair during an exploratory comparison of related genes in developing human tissues. We then asked three questions. How much does each gene contribute to the ratio response? How often do other related genes show a comparable pattern? Can a single phase of the cell cycle explain the tissue association? The phase prediction offered a way to challenge the interpretation suggested by the growth experiments.
+
+\section*{Results}
+\ssec{Similar effects of refeeding conceal different RNA trajectories}
+
+Twelve hours after restoration of complete medium to human MCF10A cells, \lb{} RNA had increased 1.79-fold and \tm{} had fallen to 0.51 of its starting value. The ratio rose 3.51-fold. In mouse 3T3 fibroblasts, serum restoration increased \emph{Lbr} 1.38-fold and decreased \emph{Tm7sf2} to 0.35 of baseline, giving a 3.96-fold rise in the ratio (Fig.~1a,b). Both estimates compare the same empty-vector cell population at 12 hours and at time zero (Table~1).
+
+In the mouse time course, the ratio had already increased by two hours. At six hours both transcripts were below baseline. The decrease in \emph{Tm7sf2} was larger ($-1.23$ log$_2$ units) than the decrease in \emph{Lbr} ($-0.36$). By 12 hours, \emph{Lbr} had risen above baseline while \emph{Tm7sf2} remained low (Fig.~1c). Thus an increasing ratio preceded sustained accumulation of \emph{Lbr} RNA.
+
+\begin{center}
+\small
+\leg{Table 1. RNA abundance before and after growth stimulation.}{Arithmetic means of duplicate measurements in human MCF10A cells (counts per million) and mouse 3T3 fibroblasts (normalised counts). The two assays have different scales. Ratios use unrounded means. The full-medium and serum comparisons use the vector baseline.}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Human MCF10A}&\multicolumn{3}{c}{Mouse 3T3}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Population and time & \lb & \tm & Ratio & \emph{Lbr} & \emph{Tm7sf2} & Ratio\\
+\midrule
+E2F1, baseline & 64.08 & 3.43 & 18.66 & 2,318.0 & 2,392.0 & 0.969\\
+E2F1, doxycycline 12 h & 553.06 & 16.22 & 34.09 & 7,468.5 & 2,549.0 & 2.930\\
+Vector, baseline & 55.63 & 3.51 & 15.83 & 1,768.0 & 2,817.0 & 0.628\\
+Vector, doxycycline 12 h & 37.67 & 13.88 & 2.71 & 1,101.0 & 2,157.5 & 0.510\\
+Vector, refeeding 12 h & 99.49 & 1.79 & 55.59 & 2,442.0 & 982.5 & 2.485\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\clearpage
+\pic{1_reentry}
+\leg{Figure 1. Refeeding and E2F1 induction favour \lb{} through different changes in the two RNAs.}{\textbf{a,b}, Log$_2$ changes at 12 hours relative to each cell population's own time zero. Bars use group means. Open symbols show each sample relative to the same group baseline. Dox, doxycycline. \textbf{c}, Serum time course in 3T3 cells. Filled points show group estimates and open points show duplicate measurements at each time, offset horizontally. \textbf{d}, Change in log$_2$ ratio within each population. The adjusted contrast subtracts the vector response from the E2F1 response. Both populations received doxycycline. Source data from Lodewijk et al.\cite{e2f}}
+
+\ssec{The vector control changes the interpretation of E2F1 induction}
+In MCF10A cells, both transcripts increased after E2F1 induction. The raw ratio rose 1.83-fold ($+0.87$ log$_2$ units). During the same interval, the ratio in doxycycline-treated empty-vector cells fell to 0.17 of baseline ($-2.54$ log$_2$ units). Subtracting these trajectories yielded $+3.41$ log$_2$ units, or a 10.65-fold relative response (Fig.~1d). Most of that log contrast came from the fall in the control population. Applying the same calculation to each replicate index gave $+3.74$ and $+2.99$ log$_2$ units.
+
+The original gene-level analysis at 12 hours compared E2F1 and vector cells directly. It estimated a large difference for \lb{} ($+3.80$ log$_2$ units, false discovery rate $6.1\times10^{-8}$) and a small difference for \tm{} ($+0.20$, false discovery rate 0.46).\cite{e2f} These statistics concern the endpoint for each gene. The baseline-adjusted ratio is a separate estimate. With two replicates per condition, the assumption that both populations would otherwise have followed parallel trajectories cannot be tested.
+
+\clearpage
+In mouse fibroblasts, induction increased the ratio by 1.60 log$_2$ units and the vector response was $-0.30$, yielding a 3.72-fold adjusted response. The two replicate-index estimates were $+1.73$ and $+2.07$ log$_2$ units. The published integrated dataset assigns an E2F1 chromatin immunoprecipitation peak 86 bases from an \emph{Lbr} transcription start. It lists no corresponding peak for \emph{Tm7sf2}.\cite{e2f} A prior hepatocyte study reported \emph{Tm7sf2} among genes enriched in E2F1 chromatin immunoprecipitation.\cite{e2fchip} These observations leave room for cell-type-specific occupancy. They do not establish that the \emph{Lbr} response requires binding at that site.
+
+\ssec{Simvastatin favours \tm{} in three human cell systems}
+We recorded the prediction that simvastatin would lower the ratio in primary hepatocytes before examining their expression matrix. The prediction followed the known sterol sensitivity of \tm{} and a separate HepG2 analysis.\cite{twin,shan} In the published HepG2 differential-expression tables, sterol deprivation increased \tm{} by 1.72 log$_2$ units. Loss of \emph{SREBF2} under sterol deprivation decreased it by 1.64 log$_2$ units relative to vector. The filtered tables omit \lb{}, so they cannot establish its effect size.
+
+In primary hepatocytes, the ratio fell in four of four donors at 0.5~$\mu$M simvastatin and three of three measured donors at 2~$\mu$M (Fig.~2a).\cite{liver} The median log$_2$ changes were $-1.43$ at both doses. The fourth donor had no deposited 2~$\mu$M sample. In every comparison \tm{} increased more than \lb{}. At the lower dose, the median changes were $+1.51$ and $+0.21$ log$_2$ units, respectively. Their difference need not equal the median of paired differences.
+
+The median responses of \emph{HMGCR} and \emph{LDLR} were positive at both doses, consistent with activation of a sterol-responsive program. At 0.5~$\mu$M they rose by 1.16 and 0.73 log$_2$ units, respectively. Neither control required a decline in \lb{}. Three of the four donors showed a small increase in \lb{} at that dose (Fig.~2a).
+
+We next recorded the expected direction in endothelium and in participant-derived lymphoblastoid lines. In human umbilical vein endothelial cells, the ratio fell to 0.48 and 0.30 of the vehicle value at 1 and 10~$\mu$M, respectively (Fig.~2b).\cite{huvec} At both doses \tm{} rose and \lb{} fell. The summed abundance of mitotic markers fell by 1.47 and 1.93 log$_2$ units, leaving open how much a change in the proportion of cycling cells contributed.
+
+\ssec{Most lymphoblastoid lines respond in the same direction}
+The Cholesterol and Pharmacogenetics (CAP) dataset contains matched control and simvastatin exposures for 480 participant-derived cell lines.\cite{rho,s2,cap3} The ratio fell in 439 lines (91.5\%, Wilson 95\% interval 88.6--93.6\%), exceeding the locally specified threshold of 60\%. The median change was $-0.740$ log$_2$ units (95\% paired bootstrap interval $-0.791$ to $-0.687$). The median \tm{} response was $+0.669$, whereas the median \lb{} response was $-0.063$. Individual responses varied substantially (Fig.~2c).
+
+\clearpage
+\pic{2_statin}
+\leg{Figure 2. Simvastatin increases \tm{} relative to \lb{} in three human systems.}{\textbf{a}, Within-donor RNA changes relative to vehicle. Open symbols, 0.5~$\mu$M. Filled symbols, 2~$\mu$M. The high-dose sample for donor 4 was unavailable (n.a.). \textbf{b}, Human umbilical vein endothelial cells. Bars show group changes. Open symbols compare duplicate samples by index. \textbf{c}, Each point represents one CAP line. Points above the diagonal have a lower \rat{} ratio after treatment. \textbf{d}, Median changes and 95\% line bootstrap intervals. Counts give lines with lower ratios over all lines in each overlapping subset. Same batch refers to RNA labelling. Stable cycle denotes an absolute median change below 0.10 log$_2$ units across 20 cycling genes. Cycle up denotes a positive median. Low sterol response denotes a median of at most $+0.10$ across 18 sterol-related genes.}
+
+\medskip
+The two well-detected \lb{} probes gave lower ratios in 427 and 439 lines separately. The third probe was detectable on only 19.6\% of arrays. Excluding it gave lower ratios in 430 lines (median change $-0.77$ log$_2$ units). Adjustment for exposure, RNA labelling and hybridisation batches yielded a mean change of $-0.682$ log$_2$ units, compared with $-0.719$ without adjustment.
+
+The ratio still fell in 104 of 114 lines with little change in cycling markers, but in only 15 of 31 lines with little or negative sterol-panel response (Fig.~2d). When we held out RNA labelling batches, the sterol panel alone predicted 24.4\% of the variance in ratio changes. The cycle panel alone performed worse than predicting the overall mean. For \tm{} alone, the sterol panel explained 28.9\% of the variance, compared with 0.3\% for \lb{}. These comparisons use concurrent RNA responses and cannot identify mediators.
+
+
+\clearpage
+\ssec{A comparison with other related gene pairs}
+A large response in one experiment could obscure a small or reversed response in another. We therefore oriented each pair by its human E2F1 response, reversed the sign of the statin comparisons and recorded the smallest of the eight signed log$_2$ changes. We developed this exploratory score after seeing the hepatocyte results. The four re-entry contrasts and four statin contrasts share controls within studies.
+
+\medskip\pic{3_rank}
+\leg{Figure 3. The relative position of \rat{} depends on the question asked.}{\textbf{a}, The four highest minimum scores followed by the three highest mean scores. Each row names the numerator first, oriented to a positive human E2F1 response. The four simvastatin columns reverse the sign of the measured change. EC, endothelial cells. Colour indicates signed magnitude, saturating at $+4$ and $-1$. Numbers show the actual estimates to two decimals. \textbf{b}, Mean and minimum changes for all eligible related pairs. \textbf{c}, Largest two minimum scores after removing one comparison at a time, retaining the original orientation and set of pairs. The next highest pair can differ between rows.}
+
+\medskip
+Of 1,817 eligible pairs, 132 had positive signed changes in all eight comparisons. Five had a minimum above 0.25 log$_2$ units. \rat{} had the largest minimum (0.740), followed by \emph{RAB28}/\emph{RAB5B} (0.295). By the mean it ranked fourth. \emph{EZH2}/\emph{EZH1} ranked first by the mean but changed little in CAP (Fig.~3a,b). The minimum therefore selects for consistency and is sensitive to the assay with the smallest dynamic range.
+
+\clearpage
+The pair retained first place in all eight one-comparison omissions (Fig.~3c) and in 1,000 resamples of the liver donors and CAP lines with the other systems fixed. The same rank held when we used either replicate index alone for the re-entry contrasts. When the lower endothelial dose was the sole statin comparison, it ranked seventh of 2,868 eligible pairs. Doubling the primary abundance thresholds excluded the focal pair itself.
+
+\rat{} still ranked first by the minimum after omitting both E2F1 comparisons. Replacing the adjusted effects with changes from baseline in the induction lines also retained first place by the minimum, but the rank by mean change fell from fourth to seventeenth. The distinction between these summaries matters because much of the adjusted human effect came from the control.
+
+We then removed the requirement that the genes be related. Of 18,583,656 unordered combinations among 6,097 genes with complete measurements, 592 reached the focal score. Of these, 134 used \tm{} as denominator. Only the focal pair used \lb{} as numerator. The frequency is descriptive. These combinations share genes, and the score was chosen during exploration.
+
+\ssec{A second study reproduces the refeeding response}
+Before inspecting four fibroblast series from Giotti et al., we recorded the prediction that the ratio would rise in each at 12 hours.\cite{giotti} The changes were 2.99-fold in mouse embryonic fibroblasts and 2.36-, 3.13- and 1.95-fold in three human dermal fibroblast series (Fig.~4). All available baseline-to-12-hour array comparisons agreed in direction. In the third human series, \lb{} fell 12\%, but \tm{} fell 55\%. The four series represent one additional study.
+
+\medskip\pic{4_external}
+\leg{Figure 4. A rising ratio can accompany a decline in both RNAs.}{\textbf{a}, Log$_2$ ratio changes from baseline through 24 hours. The dotted line marks the recorded endpoint. Colours and symbols identify the same series in \textbf{a}, \textbf{c} and \textbf{d}. \textbf{b}, Individual RNA changes at 12 hours. \textbf{c}, Change in \tm{} minus the median change of the available sterol genes excluding \emph{LSS}. Lines connect observations. \textbf{d}, Each point gives the 12-hour ratio change, with its descending rank among measurable pairs in that series. Array counts at baseline and 12 hours were 2/2 (mouse), 3/2 (human 1) and 1/1 (human 2 and 3).}
+\clearpage
+\ssec{Which part of the response is specific to these genes?}
+Of the 1,817 original pairs, 1,312 could be evaluated in all four external series. Holding gene order fixed and scoring only the four new responses, \rat{} ranked fifth by minimum change and eighth by mean. This confirms a large response to refeeding. An independent test of the simvastatin half of the score remains open.
+
+In the original human and mouse refeeding experiments, \lb{} changed by $-0.04$ and $-0.16$ log$_2$ units relative to the median of eight nuclear-envelope genes. Among 20 sterol genes, only lanosterol synthase (\emph{LSS}) fell more than \tm{} in both systems. We asked whether these two RNAs would fall together and outpace the rest of the sterol panel in the external series.
+
+Both fell in all four series at 12 hours. \emph{LSS} fell more than the panel median in all four, but \tm{} did so in only two. At 18 and 24 hours \tm{} fell further than the panel in all four (Fig.~4c). The 24-hour differences ranged from $-0.98$ to $-0.19$ log$_2$ units. The later contrasts retained their direction with a common set of 15 genes, with the mean replacing the median and after omission of each reference gene in turn. We identified this later pattern after inspecting the time courses. When each of the 15 common references was compared with the other 14, \emph{HMGCS1}, \emph{MVD} and \emph{DHCR7} also fell below the median in all eight late comparisons. In mouse cells, \emph{Lss} had already risen above baseline by 24 hours while \emph{Tm7sf2} remained below it.
+
+\ssec{Isolated growth factors and a second statin test generality}
+In serum-free human fibroblasts, PDGF-BB and basic FGF each raised both RNAs at 24 hours.\cite{essaghir} Contrary to our prediction, \tm{} rose more. The ratio fell to 0.69 and 0.70 of control, respectively, in the presence of positive median cycling-marker changes ($+1.39$ and $+2.67$ log$_2$ units). The ratio also fell at one hour, to 0.58 and 0.90 of control. Both replicate indices agreed at each time. The sole \tm{} probe had low control signals (13.2 and 16.3 array units), limiting precision. Adding 20 units to all probe signals reduced the 24-hour contrasts to $-0.10$ and $-0.05$ log$_2$ units. Adding 50 reversed both signs. These offsets test sensitivity to the intensity scale and are not estimates of background. At 24 hours after serum restoration, all four Giotti series still showed higher ratios.
+
+The studies differ in cells and protocol. In a direct comparison by Gu and Iyer, we expected serum to exceed each individual growth factor at eight hours, the last common time.\cite{gu} Serum exceeded EGF and PDGF but trailed FGF in 2091 fibroblasts. In WI-38 cells, serum trailed all three. No single ordering explained both lines.
+
+\begin{center}
+\small
+\leg{Table 2. Responses to atorvastatin vary by cell type.}{Log$_2$ changes in \rat{} relative to vehicle at 24 hours. Each arm had three arrays. The combination included mevalonate. SLx-2119 inhibits Rho kinase.\cite{boerma}}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Cell population & Atorvastatin & Combination & SLx-2119\\
+\midrule
+Dermal fibroblast & $+0.56$ & $-0.07$ & $-0.07$\\
+Pulmonary artery smooth muscle & $+0.80$ & $-0.35$ & $+0.77$\\
+Microvascular endothelium & $-0.99$ & $-0.49$ & $-1.21$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Atorvastatin raised the ratio in dermal fibroblasts, contrary to our prediction. All three replicate-index comparisons were positive ($+0.44$ to $+0.64$ log$_2$ units). Adding mevalonate moved each group estimate closer to vehicle. The endothelial decrease also occurred with SLx-2119. The smooth-muscle response varied across replicate indices, with atorvastatin contrasts from $-1.13$ to $+2.44$ log$_2$ units. These comparisons cannot separate drug identity from cell background across studies.
+
+\clearpage
+\ssec{The developmental association varies by tissue and matching strategy}
+Our initial screen contrasted profiles with at least two detectable mitotic markers against those with fewer. This comparison can reflect how many cycling cells a sample contains. We therefore compared cells or nuclei enriched for mitotic markers (M-rich) with profiles enriched for DNA replication markers (S-rich), fixing the total number of detected markers. Across three human collections, 47,353 pairs met the matching criteria (Table~3).\cite{he,brain,cao}
+
+\begin{center}
+\small
+\leg{Table 3. Relative abundance of \lb{} and \tm{} in matched developmental profiles.}{Counts are summed across matched cells or nuclei. Fold estimates combine donor-by-tissue strata. Intervals resample donors.}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrl@{}}
+\toprule
+& & \multicolumn{2}{c}{M-rich} & \multicolumn{2}{c}{S-rich} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Collection & Pairs & \lb & \tm & \lb & \tm & Fold (95\% interval)\\
+\midrule
+Fetal lung & 3,687 & 4,079 & 698 & 2,354 & 876 & 2.18 (2.02--2.30)\\
+Prenatal cortex & 6,760 & 2,877 & 778 & 2,637 & 852 & 1.19 (1.04--1.41)\\
+Fetal atlas & 36,906 & 7,915 & 1,988 & 5,612 & 2,138 & 1.60 (1.48--1.71)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In lung, 11 of 12 donor contrasts were positive. In cortex, 19 of 41 were positive, 16 negative and six tied or uninformative. The largest cortical source (Velmeshev, 23 donor identifiers) gave 1.04 (95\% interval 0.80--1.30), compared with 1.37 (1.13--1.61) for the other three sources combined. In the atlas, 22 of 27 donors had positive aggregate contrasts. Excluding kidney, lung, cerebellum and telencephalon retained 9,655 pairs from 26 donors and a 1.56-fold difference (1.39--1.90).
+
+Requiring identical counts for two additional gene sets, one related to the nuclear envelope and one to sterol metabolism, reduced the lung estimate to 1.05. Only 537 pairs remained, with 22 and 26 \tm{} counts. The 95\% interval extended from 0.55 to infinity because 566 of 20,000 donor resamples had a positive numerator and zero denominator. The cortical estimate was 1.03 (0.87--1.34, 3,208 pairs). The atlas estimate rose to 1.97 (1.66--2.30, 22,920 pairs). These restrictions select different profiles and may condition on consequences of cell state.
+
+A complementary comparison kept the original matches and used each gene's broader program as its denominator. In lung, \lb{} increased 1.31-fold relative to the envelope panel and \tm{} fell to 0.80 relative to the sterol panel. In the atlas, the respective changes were 1.18 (1.15--1.23) and 0.95 (0.90--1.01). Thus the atlas data give clearer evidence for an increase in \lb{} beyond the envelope program than for a selective decrease in \tm{} beyond the sterol program.
+
+\clearpage
+\pic{5_development}
+\leg{Figure 5. A developmental association persists without a common endothelial phase minimum.}{\textbf{a}, Matched ratio estimates on a logarithmic axis with 95\% donor bootstrap intervals. Squares add exact matching on two program totals. The arrow marks an unbounded upper limit. \textbf{b}, Log$_2$ ratio relative to late G1 in sorted cells. Open circles compare replicate indices. Diamonds give the mean contrast. HUVEC, human umbilical vein endothelial cells. P6, postnatal day 6. E, embryonic day. \textbf{c}, RNA and accessibility contrasts in the same organoid samples, comparing profiles with at least two detectable mitotic markers against those with fewer. A, AN1-1. H, H9. \textbf{d}, Squared-error reduction against a prediction of zero change for gene families held out during fitting. BJ denotes the fibroblast phase contrast. Inputs comprise E2F1, refeeding and statin responses. Renal denotes a separate kidney expression reference.}
+
+\ssec{Late G1 is not a reproducible minimum in endothelium}
+The fibroblast and retinal pigment epithelial data described below suggested that the ratio might decline after mitosis and rise again during the next cycle. Before examining the vascular matrices, we predicted that both early G1 and pooled S/G2/M would exceed late G1 within each setting. We used fluorescence-based sorting, which assigns these populations independently of the RNA ratio.\cite{fucci,bulk,embryo}
+
+None of the five settings met both predictions (Fig.~5b). In human endothelial cells and mouse retina, the mean early-G1 contrast was $-0.32$ log$_2$ units in each, despite positive S/G2/M contrasts. At embryonic days 8.0, 8.5 and 9.5, the S/G2/M contrasts were $-0.44$, $+1.12$ and $-2.01$, respectively. Replicate-index contrasts at day 8.0 ranged from $-5.86$ to $+4.96$. Vascular identity and phase covary in these studies, and a double-negative reporter gate is an imperfect proxy for early G1.\cite{bulk,embryo}
+
+\clearpage
+A separate embryonic single-cell matrix contained only 112 \emph{Tm7sf2} molecules among 6,550 endothelial cells.\cite{embryo} After matching for endothelial class, depth and total marker detection, three of six batches showed a higher ratio in M-rich cells. The other three included a batch with no \emph{Tm7sf2} counts in its S-rich group. These data offer limited leverage for distinguishing lineage composition from timing.
+
+\ssec{Promoter accessibility and RNA have different response amplitudes}
+We compared RNA and chromatin accessibility in 69,774 nuclei from nine kidney organoid samples spanning two lines and five days of differentiation.\cite{multi} In every sample, nuclei with at least two detectable mitotic markers had higher relative \lb{} RNA and lower relative \tm{} RNA than nuclei with fewer. The median change in log$_2$ RNA ratio was $+0.93$. For accessibility peaks intersecting 500 bases on either side of the selected transcription starts, the median change was $+0.055$ (Fig.~5c). Extending the window to 2,000 bases gave $+0.064$.
+
+With marker totals fixed, the RNA contrast was positive in nine samples and the 500-base accessibility contrast in six. Their medians were $+0.60$ and $+0.11$. Peak counts and RNA counts have different dynamic ranges. Subtracting these estimates would not identify the contribution of post-transcriptional regulation.
+
+\ssec{Perturbation responses add modest predictive information}
+To test how much these observations share with developmental variation, we withheld whole gene families and predicted the initial, broader developmental contrasts for their members. Adding E2F1, refeeding and statin responses to a fibroblast phase comparison improved squared-error reduction from 38.7\% to 44.5\% in lung, 17.2\% to 18.5\% in cortex and 33.9\% to 36.0\% in the atlas. A single predictor derived from renal expression performed better in each case (66.3\%, 35.5\% and 57.5\%, respectively, Fig.~5d). The held-out model combining fibroblast and perturbation data predicted positive log$_2$ changes for \rat{} in all three collections. In the atlas, the predicted change was 1.59 compared with an observed 2.08 under the broader definition. This target differs from the M-rich versus S-rich comparison in Table~3.
+
+The additional experiments capture some information shared across tissues. Their predictive value alone provides little basis for assigning a particular regulator in developing cells.
+
+\ssec{The \tm{} phase contrast depends on the RNA assay}
+Gucwa and Ikegami found broad temporal concordance between nascent transcription and RNA accumulation in BJ-5ta fibroblasts.\cite{bj} Against that background, \tm{} stood out. Comparing late S/G2/M with G1, polyadenylated \tm{} RNA decreased in all three replicates (group change $-1.35$ log$_2$ units). The global run-on (GRO) estimate was $+0.46$, from replicate contrasts of $+0.92$ and $+0.03$. The original study did not classify \tm{} as significantly cycling in GRO. For \lb{}, the polyadenylated and nascent changes were similar ($+1.13$ and $+1.08$, Fig.~6a,b).
+
+\clearpage
+\pic{6_assays}
+\leg{Figure 6. The apparent phase response depends on the assay and the observation window.}{\textbf{a}, Each point represents a coding gene detected at a mean of at least one transcript per million in both phases in each assay. The diagonal marks equal changes. \textbf{b}, Open symbols show replicate-index changes and diamonds show group contrasts. GRO body excludes the first 1,000 transcribed bases. Intronic counts derive from the poly(A) libraries. \textbf{c}, Centred fits using the first two harmonics of cycle position in two RPE-1 collections. Shading indicates G1. \textbf{d}, Plate-adjusted slopes starting after mitosis, with 95\% within-plate cell bootstrap intervals. The lower three estimates omit one plate from the seven-hour analysis. Panels c and d use separate studies.\cite{batt,kren}}
+
+\medskip
+The absolute difference between the two RNA changes ranked fifth among 10,791 coding genes. Using the nascent replicates separately gave ranks of third and 80th. Changing the reference to early G1 reduced the difference from 1.81 to 0.46 log$_2$ units, ranking 757th among 10,823 genes. This dependence on the reference population limits a kinetic interpretation.
+
+The selected \tm{} transcript begins nine bases beyond the annotated end of the neighbouring same-strand gene \emph{VPS51}. About 56\% of its integrated GRO signal fell within the first 500 bases. Readthrough or promoter-proximal polymerase could contribute. After removing the first 500 or 1,000 bases, the discrepancy ranked tenth in each comparison. Intronic signal decreased by 0.86 log$_2$ units, but these reads came from the same polyadenylated libraries. We cannot distinguish a change in RNA processing or stability from transcriptional timing and differences between assays.
+
+\ssec{Timed epithelial data limit the kinetic interpretation}
+In RPE-1 cells, fitted \rat{} trajectories declined during G1 in both the CEL-Seq2 and metabolically labelled collections of Battich et al.\cite{batt} (Fig.~6c). The trajectories depend on small counts. In the first half of G1 the CEL-Seq2 collection contained 737 \lb{} and four \tm{} counts. In the second half it contained 1,014 and 88. Among 2,793 pulse-labelled profiles, we detected 463 newly labelled spliced \lb{} molecules and no corresponding \tm{} molecules. The absence of observed molecules precludes a comparative estimate of RNA half-life.
+
+In a separate mitotic-exit series,\cite{kren} the plate-adjusted change was $-0.64$ log$_2$ units per hour over seven hours (95\% within-plate bootstrap interval $-0.83$ to $-0.47$). Restricting the window to three hours gave $-0.14$ ($-0.85$ to $+0.68$). Removing the plate extending furthest into G1 gave $-0.23$ ($-0.65$ to $+0.32$, Fig.~6d). The longer interval captures a decline, but the immediate post-mitotic trajectory remains uncertain.
+
+In a separate RPE-1 proteomic study, Rega and colleagues classified both LBR and DHCR14 as stable, with fitted fold changes of 1.08 and 1.13.\cite{proteome} A phosphorylation site on LBR, S99, met the authors' cycle-dependence criterion (1.27-fold, $q=0.0091$), peaking during palbociclib arrest. Phosphorylation of LBR during the cell cycle has established roles in nuclear-envelope biology.\cite{phos,mitotic} A change in one phosphosite does not establish a change in sterol-reductase activity.
+
+\Needspace{8\baselineskip}\section*{Discussion}
+The most reproducible feature of refeeding was a fall in \tm{} at 12 hours across six series. A similar increase in the \rat{} RNA ratio arose through different trajectories. The clearest example is the mouse fibroblast time course. Six hours after serum restoration, \emph{Lbr} was below its starting level, yet its share of the two transcripts had increased because \emph{Tm7sf2} had fallen further. E2F1 induction at the same time raised \emph{Lbr} with little change in \emph{Tm7sf2}. Thus the two growth stimuli converged on a relative RNA shift before they converged on the direction of the \emph{Lbr} response.
+
+The sterol response provides a complementary observation. Earlier work established differential control of the two reductases.\cite{twin} We quantify how often that distinction is visible across participant-derived lines and compare it with the response to re-entry. Variation in these cell systems has been used to investigate cholesterol regulation and statin response.\cite{rho,s2,cap2} We tested an expression contrast in cultured cells. The experiments provide no estimate of a participant's clinical response.
+
+
+The source experiment also sets a boundary on generalisation. Lodewijk et al. found that E2F1 induction increased bromodeoxyuridine incorporation in MCF10A cells but did not elicit the corresponding increase in BJ1 or RPE-1 cells.\cite{e2f} The phase comparisons in fibroblasts and retinal pigment epithelial cells address variation during the cycle. They cannot serve as replication of the inducible E2F1 contrast.
+
+Two interpretations remain plausible. First, the two RNAs may respond preferentially to different inputs. Growth-associated transcription could raise \lb{}, while a sterol-responsive program could raise \tm{}. A combination of these inputs might create a large ratio change, a small change or a reversal. Second, the ratio may partly reflect changes in cell composition or the duration of a particular cell state. These explanations can coexist. Simvastatin acts on the mevalonate pathway, which also supplies non-sterol products. Refeeding changes lipid supply as well as growth signals. Neither contrast isolates a single molecular input.
+
+The developmental evidence constrains both interpretations. The largest cortical source was compatible with no effect. In lung, fixing two additional expression programs left too few informative donors to estimate an upper confidence limit. The multi-organ estimate survived matching for envelope and sterol expression, yet this analysis conditioned on gene sets that may themselves respond to growth. Moreover, arterial and venous identities differ across cell-cycle gates.\cite{bulk,embryo} The failed prediction in sorted endothelium argues against using the ratio to assign a universal phase.
+
+Results in other cultured cells reinforce this caution. Published G2 versus G1 changes imply a ratio shift of $+1.05$ log$_2$ units in HeLa and $+0.23$ in U2OS, with weak evidence for cycling of \tm{} alone in both systems.\cite{pgen} In an independent U2OS collection, G2/M exceeded G1 on two of three plates.\cite{umap} In MCF7 run-on data, the ratio peaked in S among the three assayed groups.\cite{gro} The two whole-cell nascent RNA replicates from synchronised RPE-1 cells gave opposite directions for \tm{} between the earliest and latest S-phase windows.\cite{seq} Different phase definitions, assays and cell backgrounds preclude pooling these estimates into a common trajectory.
+
+The fibroblast mismatch suggests a specific question for RNA kinetics. Would the fall in polyadenylated \tm{} persist if nascent production and mature molecules were followed over the same interval in the same lineage? The two assays here integrate over different time scales and separate cell pools. The mismatch is unusual within the dataset, but it does not overturn the authors' genome-wide conclusion of broad concordance.\cite{bj}
+
+The consequences of losing both activities depend on the endpoint. In mice lacking \emph{Tm7sf2}, loss of one \emph{Lbr} allele markedly increased brain $\Delta^{14}$-sterols.\cite{wassif} In a human double-knockout screen, the observed fitness score for \lb{} and \tm{} together was less negative than expected in both NCI-H1299 ($-1.444$ versus $-1.840$) and MDA-MB-231 ($-0.283$ versus $-0.741$).\cite{flister} Neither line had a synthetic lethal call for this pair. These assays measured fitness under the screening conditions. They leave open whether the RNA shift during refeeding changes the contribution of either enzyme to sterol synthesis.
+
+The most informative comparison would vary growth and sterol availability independently within one lineage while measuring phase. The serum-free arrays give weak evidence against preferential induction of \lb{} by growth alone. A more specific question is whether restoring lipids changes the direction of the ratio response to the same mitogen. An effect that vanishes within phase would favour a composition or timing explanation. A claim about enzyme substitution would additionally require matched protein measurements and sterol flux. The present evidence establishes differential RNA responses and leaves that biochemical question open.
+
+\Needspace{8\baselineskip}\section*{Methods}
+\ssec{Study design and analysis order}
+We reanalysed public processed data and published supplementary tables.\cite{geo} The candidate emerged during exploration of related gene pairs in developing human tissues. We examined sorted fibroblast RNA and RPE-1 timing before recording the endothelial prediction. After examining the re-entry data and HepG2 differential tables, we recorded a separate prediction for primary hepatocytes. We specified negative median changes at both doses and decreases in at least three donors at the higher dose. After the liver analysis we recorded the expected direction in endothelial cells and a lower ratio in more than 60\% of CAP lines. These were local records without public registration. The candidate, endpoints and comparative ranking should be interpreted as exploratory.
+
+\ssec{RNA contrasts and re-entry}
+We use human gene symbols for the pair across datasets and mouse nomenclature for mouse-specific measurements. For arithmetic group means $A$ and $B$ of the two genes, define $R=\log_2(A/B)$. A contrast of $\Delta R$ corresponds to a fold change of $2^{\Delta R}$. Within-sample library scaling cancels in a ratio. When averaging samples first, the normalisation of each sample can affect the group result. We compared changes within assays and did not combine absolute abundance scales across technologies.
+
+For GSE296085, we used human counts per million and mouse normalised counts supplied by the investigators.\cite{e2f} The investigators starved MCF10A cells for 36 hours and 3T3 cells for 48 hours before stimulation. Each RNA condition had two replicates. The E2F1 contrast was
+\[
+  (R_{\mathrm{E2F1},12}-R_{\mathrm{E2F1},0})
+   -(R_{\mathrm{vector},12}-R_{\mathrm{vector},0}).
+\]
+Here 12 denotes hours under doxycycline. Refeeding contrasts used vector cells at 12 hours after medium or serum restoration and vector cells at time zero. We checked the peak assignment and mouse time course against the final published Dataset EV3. The reported false discovery rates for human endpoints are the source study's gene-level estimates.
+
+\ssec{Sterol challenge and paired arrays}
+We used the HepG2 tables in the supplementary data of Shan et al.\cite{shan} For primary hepatocytes (GSE191092), we normalised gene counts by the median ratio to each gene's geometric mean over samples, using genes positive in every sample.\cite{liver,deseq} We computed log ratios within donor before taking medians. GSE171123 supplied duplicate endothelial measurements after 24 hours at each dose or vehicle.\cite{huvec} Replicate indices in plots indicate file order and do not imply independent donor pairs. The endothelial doses share controls.
+
+For GSE36868, we matched 960 samples by participant identifier and verified exposure labels. We used deposited average probe signals, since the series matrix had been residualised within treatment groups. For each probe we calculated the log$_2$ change from control to 2~$\mu$M simvastatin after 24 hours. We took the median probe response for each gene within a line and subtracted the \tm{} response from the \lb{} response. Probe assignments followed GPL6883. For the two-probe sensitivity analysis we averaged log responses across \lb{} probes detected at $P<0.05$ on at least 95\% of arrays. Taking medians of log intensities before differencing gave 427 lower ratios. Repeating quantile normalisation retained 439 of 480 lower ratios.\cite{array}
+
+We resampled whole lines 10,000 times for percentile intervals and used a Wilson interval for the proportion. Batch sensitivity analysis regressed paired differences on an intercept and differences in indicators for exposure, RNA labelling and hybridisation batches. We measured cycling and sterol responses by the median within-line change of the genes in each panel. Repeating quantile normalisation moved one line across the stable-cycle cutoff, giving 103 of 113 lower ratios. In separate linear models we omitted each of 16 control labelling batches in turn and evaluated predictions against total variation about the overall mean. This procedure does not isolate every treatment-side batch.
+
+\ssec{Comparison set and sensitivity analyses}
+We mapped coding genes by Ensembl identifiers and HGNC symbols and used one-to-one mouse orthologues.\cite{ensembl,hgnc} The related-pair list required at least 30\% sequence identity and excluded the 20 cell-cycle markers. All five re-entry group means had to reach 1 human count per million or 10 mouse normalised counts in their respective systems. We required a mean of at least 10 units in each endothelial group and in the control and low-dose hepatocyte groups. For CAP, at least one probe per gene had to have detection $P<0.05$ on at least half the arrays. We retained complete log contrasts. Requiring measurable expression after treatment may exclude strongly suppressed genes.
+
+For each pair we chose the orientation yielding a positive adjusted human E2F1 contrast. We kept that orientation for all other responses. We multiplied the four simvastatin contrasts by $-1$ so that a lower ratio after treatment contributed positively. The lower liver dose included all donors. We included both endothelial doses, CAP, and the four re-entry contrasts with equal weight. We compared minimum and mean signed changes. The minimum depends on the assay with the weakest response and can be affected by signal compression on arrays.
+
+We fixed eligibility and orientation when omitting comparisons. In 1,000 draws we independently resampled four liver donors and 480 CAP lines with replacement while keeping re-entry and endothelial measurements fixed. In post hoc checks, we retained the same pairs and orientation while dropping both induction contrasts, using changes within the induction lines, dividing each contrast by its across-pair standard deviation, or averaging contrasts within each of the four GEO series. \rat{} ranked first by the minimum under all four checks.
+
+For the unrestricted analysis, we examined both orientations of each unordered pair and discarded those below the focal minimum on any required contrast. At most one orientation could meet a positive threshold. Ranks and counts of exceedances are descriptive and carry no multiplicity-adjusted inference.
+
+\ssec{External refeeding and stimulus comparisons}
+After the initial analysis we recorded the 12-hour direction, individual \tm{} and \emph{LSS} predictions and per-series ranking plan locally before reading the Giotti expression values (GSE104615--GSE104618, respectively mouse and human sets 1--3).\cite{giotti} We later recorded the growth-factor and atorvastatin predictions before examining those series, and then the serum ordering before inspecting GSE3901. These records were not publicly registered. The four-series summary ranks, later time points, sensitivity analyses and comparisons of distinct stimuli across studies are exploratory.
+
+The Giotti series followed serum reduction for 48 hours and subsequent restoration. We log$_2$ transformed the positive linear intensities in sets GSE104615--GSE104617 and used the apparent log scale in GSE104618. The published processing notes specify RMA. We inferred the export scale from the maxima (6,335, 7,996, 7,854 and 14.9, respectively). We averaged log signals by time, subtracted time zero within each series and used the median change across features mapping to one symbol. Platform tables were GPL16570, GPL11532 and GPL17586. Mouse symbols were mapped through one-to-one orthologues. Each focal gene had a single retained feature in each series. Ranks used the original pair directions and all measurable pairs, without imposing RNA-sequencing abundance thresholds on arrays. The series share investigators and the first two human datasets underwent joint processing. Replicate arrays and successive times do not supply independent donor counts.
+
+For the pathway comparisons we subtracted the median log$_2$ change of the eight envelope genes from the \lb{} change and used the sterol panel below excluding \emph{LSS} for both \tm{} and \emph{LSS}. The two focal reductases were absent from both panels. Cycling-marker changes were medians across the mitotic and replication panels below. Among the 19 sterol references, 17, 16, 16 and 19 mapped in the four external series. The original refeeding comparisons used orthologue identifiers, including mouse \emph{Cyp51} for human \emph{CYP51A1}.
+
+For GSE14256 we compared PDGF-BB and basic FGF at one and 24 hours with the common unstimulated control (two arrays per condition, GPL571).\cite{essaghir} For GSE8686 we compared 24-hour exposures with vehicle within each cell population, linking GPL2507 RefSeq accessions to unambiguous symbols in GPL11532.\cite{boerma} Background correction gave nonpositive signals for two of three \lb{} probes in each lineage. We required positivity across all arms within a lineage before taking logs. Only GI\_37595751-A for \lb{} and GI\_4507546-S for \tm{} contributed to Table~2. We subtracted mean log signals and checked directions using ratios of arithmetic means. Replicate indices describe array labels and do not establish donor pairing. GSE14256 used probes 201795\_at and 210130\_s\_at for \lb{} and \tm{}, respectively. We repeated log contrasts with additive offsets from 5 to 100 array units to assess sensitivity to the signal origin.
+
+For GSE3901, the deposited log responses were centred and transformed by the investigators.\cite{gu} On each array we subtracted clone 2020772 from the median available signal across clones 489489, 244754 and 2544309 (GPL3279). We averaged available contrasts by line and stimulus. At eight hours two of three arrays were informative for WI-38 under EGF and PDGF, and three of three for the other six groups. We compared ordering within lines, without pooling scales across platforms.
+\clearpage
+\ssec{Developmental profiles}
+The analysis included 71,752 fetal lung profiles, 412,863 prenatal cortical nuclei and 4,046,080 profiles annotated as normal in the full Cao atlas.\cite{he,brain,cao} We used raw feature counts, supplied cell labels and sample identifiers. The initial comparison separated profiles expressing at least two of ten mitotic markers from those expressing fewer. Within tissue, donor and technical group we stratified by library depth quintile and cell label, requiring at least three profiles per group. The smaller group's size weighted each stratum's normalised counts. We required 20 counts per gene and group across retained strata and used an offset of 0.001 counts per million for log contrasts.
+
+The mitotic panel comprised \emph{MKI67, TOP2A, CDK1, UBE2C, CCNB1, CDC20, BIRC5, TPX2, CENPF} and \emph{NUSAP1}. The replication panel comprised \emph{MCM5, PCNA, TYMS, FEN1, MCM2, MCM4, RRM1, RRM2, GINS2} and \emph{GMNN}. We denote the numbers detected by $M$ and $S$. To compare profiles with equal marker detection, we required $M+S\geq2$, excluded ties and matched $M>S$ to $S>M$ within tissue, donor, technical group, finest available label and exact $M+S$.
+
+Within each organ we selected 1,500 high-variance genes after excluding targets, markers, reference panels and selected mitochondrial and ribosomal genes. We used standardised components 2--26 from truncated singular value decomposition of log-normalised counts. Distance was Euclidean in those components plus 12 times the natural logarithms of off-panel count depth and detected genes. Both quantities had to agree within a factor of 1.25. For strata of at least 64 profiles, we considered up to 50 nearest S-rich neighbours per M-rich profile. We accepted pairs in increasing distance order without replacement. A second analysis also matched exact summed counts for eight nuclear-envelope and 20 sterol-related genes, excluding the focal genes.
+
+The envelope panel comprised \emph{LMNB1, LMNB2, TMPO, EMD, BANF1, LEMD2, SUN1} and \emph{SUN2}. The sterol panel comprised \emph{HMGCS1, HMGCR, MVK, PMVK, MVD, IDI1, FDPS, FDFT1, SQLE, LSS, CYP51A1, MSMO1, NSDHL, HSD17B7, EBP, SC5D, DHCR7, DHCR24, SREBF2} and \emph{LDLR}. The CAP platform annotation lacked unambiguous single-symbol entries for \emph{FDPS} and \emph{HSD17B7} in our mapping. Neither target entered a reference panel.
+
+For matched M-rich counts $A_i,B_i$ and S-rich counts $C_i,D_i$ of \lb{} and \tm{} respectively, we used the stratified ratio
+\[
+  \widehat{\theta}=\frac{\sum_i A_iD_i/N_i}{\sum_i B_iC_i/N_i},
+  \qquad N_i=A_i+B_i+C_i+D_i .
+\]
+Each $i$ denotes a donor and tissue. Empty strata contributed zero. We resampled donor identifiers 20,000 times within each study, retaining all tissues per donor and keeping matches fixed.\cite{sc} We retained positive-over-zero estimates as $+\infty$ when taking percentiles. No resample of the focal comparisons had both numerator and denominator zero. Intervals describe donor variation conditional on selection and matching.
+
+We treated the four component datasets in the integrated cortical collection as separate sources and prefixed each donor identifier by its source.\cite{brain} Post hoc checks separated the largest source from the remaining three (Ramos, Herring and Trevino), and repeated the atlas estimate outside kidney, lung and both sampled brain regions. We did not attempt to link donors across independent deposits.
+
+\clearpage
+\ssec{Sorted phases and organoid measurements}
+For GSE211658 we used the published transcripts per million (TPM) matrices.\cite{bulk} For GSE287115 we recovered counts for 15,327 genes from sheet five of the supplement related to Figure~2 of Aragon et al.\cite{embryo} The two focal genes were absent from the deposited selected-gene results. We compared the nine age-by-phase groups against the 3,299 selected genes after median-ratio normalisation, log transformation and gene centring. Each group correlated most strongly with its expected column. This checks block identity. The workbook renumbers some replicates, so we used differences of mean log ratios without assuming verified litter pairing.
+
+We analysed GSE287112 separately using the deposited RNA counts, six batches and five endothelial classes. Within batch and class, we matched by off-panel depth quintile and marker total, requiring two profiles per side. We weighted rates by the smaller group size. The separate single-cell profiles lack a directly measured reporter phase.
+
+For GSE213151 we verified matching barcodes and RNA totals in the paired RNA and chromatin accessibility matrices.\cite{multi} Within sample we stratified on RNA quintile and accessibility tertile and required at least three profiles per group. We weighted depth-normalised stratum means by the smaller group size. We summed peaks overlapping windows around MANE Select transcription starts on GRCh38.\cite{mane} Whole peaks can include neighbouring genes. The nine samples come from two cell lines.
+
+\ssec{Prediction across gene families}
+We constructed connected components of the eligible related-gene graph before the perturbation comparison. We used ten deterministic partitions, withholding every pair in a component together. The targets were the initial broad developmental contrasts. For lung and cortex we took differences of gene-specific donor medians. For the multi-organ atlas we took the median of tissue-specific median pair contrasts across at least three nonrenal tissues with at least three covered donors each.
+
+Linear models through the origin used the BJ fibroblast phase contrast alone or with three additional predictors. These were species means of adjusted E2F1 and refeeding responses and the mean of the four sign-reversed statin responses, all restored to the original gene order. A separate model used the average renal contrast from fetal kidney and organoid profiles (GSE112570, GSE114530, GSE124472 and GSE213151).\cite{k29870722,k30789893,k31265809,multi} We fitted the models on other families and measured $1-\sum(y-\widehat{y})^2/\sum y^2$ on the combined held-out predictions. Lung and cortex each included 1,407 pairs in 575 components. The atlas included 1,286 pairs in 534 components. This procedure examines transfer between genes within previously explored datasets.
+
+\clearpage
+\ssec{Transcription, timing and protein}
+We used Tables S3--S5 of Gucwa and Ikegami for poly(A), GRO and intronic RNA, respectively.\cite{bj} We took the log$_2$ ratio of phase means after adding 0.01 TPM and ranked absolute differences between assay changes for coding genes with mean TPM at least one in each phase and assay. We integrated 12 strand-specific bigWig tracks from GSE305607 over the authors' transcript spans, excluding the first 500 or 1,000 transcribed bases in sensitivity analyses. Body comparisons required mean integrated signal of at least 20 per phase and the poly(A) threshold. Transcript coordinates were checked against GENCODE v38 basic on GRCh38.\cite{gencode}
+
+For GSE128365, we retained 1,136 CEL-Seq2 cells with at least 10,000 counts and 5,422 scEU-seq profiles, summing labelled and unlabelled spliced counts for the latter.\cite{batt} We fitted the log odds of \lb{} among the two genes using plate and condition indicators and sine and cosine terms at one and two cycles. The plotted curve contains the harmonic terms only. We divided the G1 window ending at relative time 0.33 into halves after inspecting the trajectory. The separate Krenning series contributed 740 cells assigned positive times through 420 minutes.\cite{kren} We fitted a linear time term with plate intercepts and resampled cells within plate 2,500 times. This estimates a cross-sectional trend conditional on the plates. Protein and phosphorylation classifications were taken directly from Rega et al., Table S2.\cite{proteome}
+
+\ssec{Double-loss fitness comparison}
+We used the \texttt{LBR\_TM7SF2} entry in Tables S2 and S3 of the version 3 preprint accompanying the study by Flister et al.\cite{flister} (doi 10.1101/2024.07.16.603642, 16 January 2025). The three rows per pair in S2 give the same observed and expected scores. We counted each pair once and checked the two cell-specific classifications in S3. These data were examined after the RNA analysis.
+
+\section*{Data and code availability}
+The expression and sequencing data are public. The primary liver deposit is GSE191092. The BJ poly(A) and GRO series are GSE305609 and GSE305607. The E2F1 RNA and binding data are GSE296085 and GSE296087. The atlas collections are those of He, Velmeshev and Cao and colleagues.\cite{he,brain,cao} The accompanying source archive includes the analysis scripts, gene panels, derived tables, local prediction records, input checksums, figure code and editable figures. Rebuilding the analyses from the original studies requires the public matrices and upstream processing described in the archive. For the additional phase comparisons we used the published HeLa and U2OS summary table, GSE146773, GSE94479 and GSE137448.\cite{pgen,umap,gro,seq}
+
+\Needspace{9\baselineskip}\section*{Acknowledgements}
+We thank the study participants, data contributors and investigators who made the expression, accessibility, transcription and proteomic measurements available.
+
+\section*{AI assistance}
+OpenAI Codex assisted with study design, analysis, code, literature review, interpretation, figures and drafting.
+
+\clearpage
+\input{references}
+\end{document}
